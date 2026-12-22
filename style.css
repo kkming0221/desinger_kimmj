@@ -1668,3 +1668,8 @@ button.px-btn, a.px-btn, .tabs button {
 @media (min-width: 761px) {
   .start-inner { top: calc(40px + 20px / var(--z)); }
 }
+
+/* PC lobby: every illustration element (platforms, icons, title block, clouds) sits 30px lower = more sky under the header */
+@media (min-width: 761px) {
+  .stage { top: calc(var(--st) + 30px / var(--z)); }
+}
