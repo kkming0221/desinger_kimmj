@@ -1,497 +1,343 @@
-﻿<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="ko">
-	<head>
-		<title>웹디자이너 김민지 포트폴리오</title>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
-		<meta name="keywords" content="webdesigner, 웹디자이너, portfolio, 포트폴리오">
-		<meta name="description" content="더 넓고 트렌디한 시각을 가진 디자이너가 되기 위한 새로운 시작을 준비하고 있습니다.">
-		<meta property="og:type" content="website">
-		<meta property="og:title" content="웹디자이너 김민지 포트폴리오">
-		<meta property="og:description" content="더 넓고 트렌디한 시각을 가진 디자이너가 되기 위한 새로운 시작을 준비하고 있습니다.">
-		<meta property="og:image" content="/images/common/logo_og.jpg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D.MINJI · 웹·콘텐츠 디자이너 김민지 포트폴리오</title>
+  <meta name="description" content="웹사이트부터 이벤트 페이지, 배너, 카드뉴스까지, 화면 위의 모든 것을 디자인하는 5년차 웹·콘텐츠 디자이너 김민지의 픽셀 게임 콘셉트 포트폴리오" />
+  <meta name="claude:search" content="웹·콘텐츠 디자이너 김민지의 포트폴리오 사이트로, 레트로 픽셀 게임처럼 층을 오르며 프로필, 자격증과 경력, 스킬, 작업물, 연락처를 둘러보는 페이지입니다. 사무실 물건 찾기 미니게임과 아이템 상점 콘셉트의 작업물 목록이 있습니다." />
+  <!-- tab icon -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon.png" />
+  <!-- link preview: claude.ai artifact link uses artifact-thumbnail; og/twitter tags are for the site once it has its own address -->
+  <link rel="artifact-thumbnail" href="assets/img/og-image-v2.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="D.MINJI" />
+  <meta property="og:title" content="D.MINJI · 웹·콘텐츠 디자이너 김민지 포트폴리오" />
+  <meta property="og:description" content="웹사이트부터 카드뉴스까지, 화면 위의 모든 것을 디자인하는 5년차 디자이너 김민지의 픽셀 게임 포트폴리오" />
+  <meta property="og:url" content="https://kkming0221.github.io/desinger_kimmj/" />
+  <meta property="og:image" content="https://kkming0221.github.io/desinger_kimmj/assets/img/og-image-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1B1B2F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/Mulmaru.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script src="fit.js"></script>
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-in">
+      <a href="#start" class="hud-logo"><span class="hud-face" aria-hidden="true"><i class="sprite" data-sprite="face" data-px="1.6"></i><i class="sprite blink" data-sprite="faceBlink" data-px="1.6"></i></span>D.MINJI</a>
+      <nav class="hud-nav" id="nav">
+        <a href="#start"><b>L</b>LOBBY</a>
+        <a href="#profile"><b>1F</b>PROFILE</a>
+        <a href="#quest"><b>2F</b>QUEST</a>
+        <a href="#skill"><b>3F</b>SKILL</a>
+        <a href="#item"><b>4F</b>ITEM</a>
+        <a href="#save"><b>RF</b>ROOFTOP</a>
+      </nav>
+      <div class="hud-score">
+        <span class="lives" aria-hidden="true"><i class="sprite" data-sprite="heart" data-px="3"></i><i class="sprite" data-sprite="heart" data-px="3"></i><i class="sprite" data-sprite="heart" data-px="3"></i></span>
+        <span>SCORE <b id="score">2,048</b></span>
+      </div>
+      <button class="menu-btn" aria-label="메뉴" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </header>
 
-		<link rel="stylesheet" type="text/css" href="./css/style.css">
+  <!-- floating elevator panel: press a floor to ride there -->
+  <div class="float-dock">
+  <nav class="lift" aria-label="층 이동 엘리베이터">
+    <p class="lift-cap" aria-hidden="true">LIFT</p>
+    <div class="lift-screen" aria-hidden="true"><i class="lift-arrow"></i><b id="liftFloor">L</b></div>
+    <div class="lift-btns">
+      <a href="#save" class="lift-btn" data-floor="RF" aria-label="루프탑(RF)으로 이동"><b>RF</b><span>ROOFTOP</span></a>
+      <a href="#item" class="lift-btn" data-floor="4F" aria-label="4층 ITEM으로 이동"><b>4</b><span>4F<i class="dot">·</i>ITEM</span></a>
+      <a href="#skill" class="lift-btn" data-floor="3F" aria-label="3층 SKILL로 이동"><b>3</b><span>3F<i class="dot">·</i>SKILL</span></a>
+      <a href="#quest" class="lift-btn" data-floor="2F" aria-label="2층 QUEST로 이동"><b>2</b><span>2F<i class="dot">·</i>QUEST</span></a>
+      <a href="#profile" class="lift-btn" data-floor="1F" aria-label="1층 PROFILE로 이동"><b>1</b><span>1F<i class="dot">·</i>PROFILE</span></a>
+      <a href="#start" class="lift-btn" data-floor="L" aria-label="로비(L)로 이동"><b>L</b><span>LOBBY</span></a>
+    </div>
+  </nav>
+    <a href="#start" class="dock-top" aria-label="맨 위로"><i class="tri up"></i>TOP</a>
+  </div>
 
-		<script src="./js/code.jquery.com_jquery-3.7.1.min.js"></script>
-		<script src="./js/gsap.min.js"></script>
-		<script src="./js/ScrollTrigger.min.js"></script>
-		<script src="./js/ui.js"></script>
+  <main>
+    <!-- ===== L (lobby) ===== -->
+    <section class="start" id="start" data-floor="L">
+      <div class="hills" aria-hidden="true"></div>
+      <div class="offices" aria-hidden="true"></div>
+      <div class="stage">
+        <div aria-hidden="true"><i class="sprite cloud c1" data-sprite="cloud" data-px="6"></i><i class="sprite cloud c2" data-sprite="cloud" data-px="5"></i><i class="sprite cloud c3" data-sprite="cloud" data-px="5"></i><i class="sprite cloud c4" data-sprite="cloud" data-px="7"></i><i class="sprite cloud c5" data-sprite="cloud" data-px="4"></i></div>
+        <div class="plat pl-mp3"><img class="sway ic-ps" src="assets/img/photoshop.svg" width="55" height="55" alt="" /><img class="sway ic-fig" src="assets/img/figma.svg" width="55" height="55" alt="" /><img class="sway ic-ai" src="assets/img/illustrator.svg" width="55" height="55" alt="" /></div>
+        <div class="plat pl-coffee"><img class="hop" src="assets/img/americano.svg" width="62" height="88" alt="" /><span class="bubble">+1 COFFEE</span></div>
+        <div class="plat pl-bed"><img class="breathe" src="assets/img/desk.svg" width="146" height="85" alt="" /><span class="bubble">+2 WORK</span></div>
+        <div class="plat pl-girl"><img class="breathe" src="assets/img/minji-work.png" width="112" height="152" alt="" /><span class="bubble">PLAYER MJ</span></div>
+        <div class="plat pl-choco"><img class="hop" src="assets/img/chocolate.svg" width="59" height="78" alt="" /></div>
 
-		<script>
-			$(function () {
-				// #visual
-				gsap.from(".slogan .top", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#visual",
-						toggleActions: "play none none none",
-						start: "top 100%",
-				}, duration: 1});
-				
-				gsap.from(".slogan .top h2", {
-					opacity: 0,
-					delay: 0.5,
-					scrollTrigger: {
-						trigger: "#visual",
-						toggleActions: "play none none none",
-						start: "top 100%",
-				}, y: -100, duration: 1.2});
+        <div class="start-inner">
+          <h1 class="title"><span class="t1" data-text="MINJI">MINJI</span><span class="t2" data-text="DESIGN.EXE">DESIGN.EXE</span></h1>
+          <div class="lv pop" style="--d:3; --p:.65" role="img" aria-label="로딩 중 (65%)"><span class="lv-bar"><i></i></span><span class="lv-exp">LOADING<i>.</i><i>.</i></span></div>
+          <p class="start-desc pop" style="--d:4">웹·앱·콘텐츠 퀘스트 5년째 클리어 중!<br />오늘도 마감이라는 보스를 깨러 출근 중!</p>
+          <div class="pop" style="--d:5"><a href="#profile" class="px-btn btn-lg">GAME START<i class="tri"></i></a></div>
+        </div>
+      </div>
+      <div class="bushes" aria-hidden="true"></div>
+      <div class="traffic" aria-hidden="true">
+        <div class="car left" style="--w:31;--h:15;--at:.28"><img src="assets/img/car-red.png" width="155" height="75" alt="" /><i style="--x:4"></i><i style="--x:21"></i></div>
+        <div class="car left" style="--w:50;--h:22;--at:.62"><img src="assets/img/bus-blue.png" width="250" height="110" alt="" /><i style="--x:7"></i><i style="--x:36"></i></div>
+        <div class="car left" style="--w:31;--h:15;--at:.96"><img src="assets/img/car-taxi-l.png" width="155" height="75" alt="" /><i style="--x:4"></i><i style="--x:21"></i></div>
+        <div class="car" style="--w:31;--h:15;--at:0.2"><img src="assets/img/car-white.png" width="155" height="75" alt="" /><i style="--x:4"></i><i style="--x:21"></i></div>
+        <div class="car" style="--w:50;--h:22;--at:.52"><img src="assets/img/bus-green.png" width="250" height="110" alt="" /><i style="--x:7"></i><i style="--x:33"></i></div>
+        <div class="car" style="--w:31;--h:15;--at:0.86"><img src="assets/img/car-taxi.png" width="155" height="75" alt="" /><i style="--x:4"></i><i style="--x:21"></i></div>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+    </section>
 
-				gsap.from(".slogan .bot", {
-					opacity: 0,
-					delay: 0.5,
-					scrollTrigger: {
-						trigger: "#visual",
-						toggleActions: "play none none none",
-						start: "top 100%",
-				}, y: 100, duration: 1.2});
+    <!-- ===== 1F ===== -->
+    <section class="floor f1" id="profile" data-floor="1F">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>1F<i class="dot">·</i>PROFILE</span>퇴근까지 남은 업무는 5개</h2>
+        <div class="profile">
+          <div class="office-wrap reveal"><p class="office-tip"><i class="bang" aria-hidden="true"></i>5개를 모두 클릭하면 MJ가 퇴근해요!</p><div class="px-box office"><img src="assets/img/office-room.png" width="128" height="120" alt="위에서 내려다본 사무실 맵과 책상에 앉은 김민지 픽셀 캐릭터" /><div class="room-map"><button class="spot below" style="left:31.25%;top:4.17%;width:25.78%;height:11.67%" data-name="BOARD" data-say="상상을 현실로 실현하는 곳" aria-label="BOARD 살펴보기"></button><button class="spot below" style="left:78.91%;top:5.00%;width:7.81%;height:12.50%" data-name="COFFEE" data-say="1일 1커피는 필수" aria-label="COFFEE 살펴보기"></button><button class="spot" style="left:25.78%;top:44.17%;width:7.81%;height:11.67%" data-name="CALENDAR" data-say="마감시간은 클라이언트와의 약속..! 반드시 지킨다!" aria-label="CALENDAR 살펴보기"></button><button class="spot" style="left:7.03%;top:80.00%;width:7.81%;height:13.33%" data-name="TRASH" data-say="불필요한 건 과감하게 버리기" aria-label="TRASH 살펴보기"></button><button class="spot" style="left:76.56%;top:75.83%;width:14.84%;height:18.33%" data-name="PARCEL" data-say="새로운 프로젝트가 도착했습니다!" aria-label="PARCEL 살펴보기"></button></div><p class="room-hint" aria-label="찾은 물건 수"><b id="roomFound">0</b>/5</p><div class="room-talk" id="roomTalk" aria-live="polite" hidden><span class="room-talk-name"></span><p></p><button class="room-close" type="button" aria-label="말풍선 닫기"></button></div></div></div>
+          <div class="profile-info">
+            <div class="px-box dialog reveal">
+              <p class="dialog-name">MINJI</p>
+              <p class="typing" id="typing">안녕하세요! 웹사이트부터 이벤트 페이지, 배너, 카드뉴스까지, 화면 위의 모든 것을 디자인하는 5년차 디자이너 MJ입니다.</p>
+              <span class="next" aria-hidden="true"></span>
+            </div>
+            <dl class="px-box status reveal">
+              <div><dt>NAME</dt><dd>김민지 (KIM MIN JI)</dd></div>
+              <div><dt>CLASS</dt><dd>WEB/CONTENT DESIGNER</dd></div>
+              <div><dt>GUILD</dt><dd>유니에스아이엔씨 UI 파트</dd></div>
+              <div><dt>LEVEL</dt><dd>Lv.5 (실무 5년 이상)</dd></div>
+            </dl>
+            <div class="stat-tiles reveal">
+              <div class="px-box"><b data-count="5">5</b><small>YEARS+</small><p>실무 경험치</p></div>
+              <div class="px-box"><b data-count="4">4</b><small>ITEMS</small><p>획득한 자격증</p></div>
+              <div class="px-box"><b data-count="2">2</b><small>WORLDS</small><p>플레이한 회사</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="crew" aria-hidden="true">
+        <div class="desk" style="--t:0.42s;--s:3.4s"><img src="assets/img/worker-b-base.png" alt="" /><img class="w-arms" src="assets/img/worker-b-arms.png" alt="" /><img class="w-scr" src="assets/img/worker-b-scr.png" alt="" /></div>
+        <div class="desk" style="--t:0.30s;--s:1.8s"><img src="assets/img/worker-c-base.png" alt="" /><img class="w-head" src="assets/img/worker-c-head.png" alt="" /><img class="w-arms" src="assets/img/worker-c-arms.png" alt="" /><img class="w-scr" src="assets/img/worker-c-scr.png" alt="" /></div>
+        <div class="desk" style="--t:0.38s;--s:3.0s"><img src="assets/img/worker-a-base.png" alt="" /><img class="w-arms" src="assets/img/worker-a-arms.png" alt="" /><img class="w-scr" src="assets/img/worker-a-scr.png" alt="" /></div>
+      </div>
+    </section>
 
-				// #section01
-				gsap.from("#section01 .img_box", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section01",
-						toggleActions: "play none none none",
-						start: "top center",
-				}, x: -200, duration: 1.2});
+    <!-- ===== 2F ===== -->
+    <section class="floor alt f2" id="quest" data-floor="2F">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>2F<i class="dot">·</i>QUEST</span>지금까지 깬 퀘스트</h2>
+        <div class="quest-grid">
+          <article class="px-box quest-card reveal">
+            <h3><i class="sprite" data-sprite="trophy" data-px="3" data-ol></i>CERTIFICATION</h3>
+            <div class="qlist">
+              <div class="qrow"><span class="date">2018.03</span><em class="qchip">CLEAR!</em><b class="nm">컴퓨터활용능력 2급</b></div>
+              <div class="qrow"><span class="date">2018.08</span><em class="qchip">CLEAR!</em><b class="nm">MOS Master</b><span class="sub">PowerPoint, Word</span></div>
+              <div class="qrow"><span class="date">2020.12</span><em class="qchip">CLEAR!</em><b class="nm">웹디자인 기능사</b></div>
+              <div class="qrow"><span class="date">2020.12</span><em class="qchip">CLEAR!</em><b class="nm">컴퓨터그래픽기능사</b></div>
+            </div>
+          </article>
+          <article class="px-box quest-card edu reveal">
+            <h3><i class="sprite" data-sprite="gradcap" data-px="2.4"></i>EDUCATION</h3>
+            <div class="qlist">
+              <div class="qrow"><span class="date">2016.03 – 2020.08</span><em class="qchip">GRADUATE CLEAR!</em><b class="nm">서울여자대학교<small>4년제 졸업</small></b><span class="tags"><i>사회복지 주전공</i><i>청소년학 복수전공</i><i>학점 3.73/4.5</i></span></div>
+              <div class="qrow"><span class="date">2020.03 – 2021.03</span><em class="qchip">TRAINING CLEAR!</em><b class="nm">SBS아카데미컴퓨터아트학원 홍대점</b><span class="sub">웹 디자이너 및 UI/UX 디자이너 양성 교육</span><span class="tags"><i>드로잉</i><i>포토샵</i><i>일러스트</i><i>인디자인</i><i>웹</i><i>BX 디자인</i><i>UI/UX</i><i>GUI</i></span></div>
+            </div>
+          </article>
+        </div>
+        <h3 class="map-title reveal"><span>CAREER</span>항해일지</h3>
+        <div class="career-map">
+          <div class="px-box stage-node reveal">
+            <div class="platform mini"><i class="prop flag sprite" data-sprite="flag" data-px="3.67" data-ol></i></div>
+            <p class="date">2021.04 – 2023.08</p>
+            <h4>신비웹 (에이전시) <small>디자인팀 웹 디자이너</small></h4>
+            <ul class="duty"><li><b>웹 템플릿 제작</b></li><li><b>맞춤형 사이트 제작</b></li><li><b>랜딩 페이지 제작</b></li><li><b>휴온스</b> 사이트 운영 및 유지 관리<small>배너, 이벤트 페이지 디자인, <span class="nw">UI/UX 고도화</span>, 카드뉴스 제작</small></li></ul>
+            <span class="badge">CLEAR!</span>
+          </div>
+          <div class="map-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="px-box stage-node now reveal">
+            <div class="platform mini"><button class="prop qbox" aria-label="물음표 상자 치기"><i class="sprite" data-sprite="qbox" data-px="3.17" data-ol></i></button></div>
+            <p class="date">2023.11 – NOW</p>
+            <h4>유니에스아이엔씨 <small>UI 파트 디자이너</small></h4>
+            <ul class="duty"><li><b>한국관광공사 VISITKOREA</b> 사이트 운영 및 유지 관리<small>배너, 이벤트 페이지 디자인, <span class="nw">UI/UX 고도화</span>, 모바일 앱 쿠폰 제작</small></li><li><b>대한민국 구석구석, 경기관광, 전통시장</b> 이벤트 페이지 디자인</li><li><b>지역문화포털</b> 카드뉴스 제작</li><li><b>제안서 템플릿 디자인, BI/CI</b> 제안</li></ul>
+            <span class="badge">NOW PLAYING</span>
+          </div>
+        </div>
+      </div>
+      <div class="loot" aria-hidden="true">
+        <div class="prize" style="--w:28"><img src="assets/img/quest-trophy.png" alt="" /><img class="q-spark" src="assets/img/quest-trophy-spark.png" alt="" /></div>
+        <div class="prize" style="--w:24"><img src="assets/img/quest-chest.png" alt="" /><img class="q-coin" src="assets/img/quest-chest-coin.png" alt="" /></div>
+        <div class="prize" style="--w:24"><img src="assets/img/quest-scroll.png" alt="" /><img class="q-tick" src="assets/img/quest-scroll-c1.png" alt="" /><img class="q-tick" src="assets/img/quest-scroll-c2.png" alt="" /><img class="q-tick" src="assets/img/quest-scroll-c3.png" alt="" /><img class="q-spark" src="assets/img/quest-scroll-spark.png" alt="" /></div>
+      </div>
+    </section>
 
-				gsap.from("#section01 .txt_box", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section01",
-						toggleActions: "play none none none",
-						start: "top center",
-				}, x: 200, duration: 1.2});
+    <!-- ===== 3F ===== -->
+    <section class="floor f3" id="skill" data-floor="3F">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>3F<i class="dot">·</i>SKILL</span>장착 중인 스킬</h2>
+        <div class="px-box skills reveal">
+          <p class="skill-group">DESIGN TOOL</p>
+          <div class="skill" data-level="9"><img class="ico" src="assets/img/app-figma.svg" width="45" alt="" /><div class="skill-name"><b>Figma</b><small>디자인 시스템, 컴포넌트 설계, 프로토타입</small></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.9</span></div>
+          <div class="skill" data-level="8"><img class="ico" src="assets/img/app-photoshop.svg" width="45" alt="" /><div class="skill-name"><b>Photoshop</b><small>배너, 이미지 합성, 사진 보정</small></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.8</span></div>
+          <div class="skill" data-level="8"><img class="ico" src="assets/img/app-illustrator.svg" width="45" alt="" /><div class="skill-name"><b>Illustrator</b><small>아이콘, 일러스트, 벡터 그래픽</small></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.8</span></div>
+          <p class="skill-group">AI TOOL</p>
+          <div class="skill" data-level="8"><img class="ico" src="assets/img/app-chatgpt.svg" width="45" alt="" /><div class="skill-name"><b>ChatGPT</b><small>이미지 소스 제작, 시안 초안, <span style="white-space:nowrap">컴포넌트 정리</span></small></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.8</span></div>
+          <div class="skill" data-level="8"><img class="ico" src="assets/img/app-claude.svg" width="45" alt="" /><div class="skill-name"><b>Claude</b><small>문서 구조화, 퍼블리싱 보조, 아이디어 확장</small></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.8</span></div>
+          <div class="skill locked" data-level="0"><img class="ico" src="assets/img/skill-question.svg" width="45" alt="" /><div class="skill-name"><b>What’s the next skill?</b></div><div class="blocks" aria-hidden="true"></div><span class="pct">Lv.??</span></div>
+          <p class="skill-note">실무에서 혼자 작업을 끝낼 수 있으면 Lv.8, 팀 작업의 기준을 만들거나 다른 사람을 도울 수 있으면 Lv.9로 표시했어요. (만점 Lv.10)<br />AI 툴은 이미지 소스 제작을 중심으로, Figma와 연동해 시안 초안과 컴포넌트 정리 등에도 활용해요.</p>
+        </div>
+      </div>
+    </section>
 
-				// #section02
-				gsap.from("#section02 .top", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top center",
-				}, y:-100, duration: 1});
+    <!-- ===== 4F ===== -->
+    <section class="floor alt f4" id="item" data-floor="4F">
+      <div class="wrap">
+        <div class="item-head">
+          <h2 class="sec-title reveal"><span>4F<i class="dot">·</i>ITEM</span>모아 온 아이템</h2>
+          <div class="tabs reveal">
+            <button class="active" data-filter="all" aria-pressed="true">ALL</button>
+            <button data-filter="web" aria-pressed="false">WEB</button>
+            <button data-filter="content" aria-pressed="false">CONTENT</button>
+          </div>
+        </div>
+        <!-- TODO: .slot-art 를 실제 작업 썸네일로 바꾸고 href 에 상세 링크를 넣어 주세요 -->
+        <div class="items">
+          <a data-case="12" role="button" tabindex="0" aria-haspopup="dialog" class="item reveal" data-cat="web"><div class="slot-art a13"><img class="thumb-px" src="assets/thumbs/t1.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>APP · 2024</p><h3>여행 앱 리뉴얼 제안</h3></div></a>
+          <a data-case="3" role="button" tabindex="0" aria-haspopup="dialog" data-href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=929&amp;dataSetId=130&amp;vcontsId=248765" class="item reveal" data-cat="web"><div class="slot-art a8"><img class="thumb-px" src="assets/thumbs/t2.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>WEB · 2025</p><h3>VISITKOREA 종합면세환급 웹사이트</h3></div></a>
+          <a data-case="10" role="button" tabindex="0" aria-haspopup="dialog" class="item reveal" data-cat="web"><div class="slot-art a7"><img class="thumb-px" src="assets/thumbs/t3.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>WEB · 2025 – 2026</p><h3>VISITKOREA 이벤트 페이지</h3></div></a>
+          <a data-case="8" role="button" tabindex="0" aria-haspopup="dialog" class="item reveal" data-cat="content" data-open="cardnews"><div class="slot-art a2"><img class="thumb-px" src="assets/thumbs/t4.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>CONTENT · 2026</p><h3>지역문화포털 카드뉴스</h3></div></a>
+          <a data-case="11" role="button" tabindex="0" aria-haspopup="dialog" class="item reveal" data-cat="content"><div class="slot-art a12"><img class="thumb-px" src="assets/thumbs/t5.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>CONTENT · 2026</p><h3>VISITKOREA 프로모션 배너·쿠폰</h3></div></a>
+          <a data-case="14" role="button" tabindex="0" aria-haspopup="dialog" class="item reveal" data-cat="web"><div class="slot-art a14"><img class="thumb-px" src="assets/thumbs/t6.png" width="72" height="60" alt="" decoding="async"></div><div class="item-info"><p>WEB · ~ 2023</p><h3>프랜차이즈·솔루션 웹 모음</h3></div></a>
+        </div>
+        <div class="work-proxies" hidden><a data-open="page" data-page="bp" data-wide data-site data-side="메인,테마,예약 · 시간 선택,예약 · 정보 입력,공지사항" data-href="assets/agency/bp-1.webp,assets/agency/bp-2.webp,assets/agency/bp-3.webp,assets/agency/bp-4.webp,assets/agency/bp-5.webp" data-title="비트포비아 웹사이트 전체 화면"></a><a data-open="page" data-page="law" data-wide data-site data-href="assets/agency/law-1.webp" data-title="법무법인 홈페이지 솔루션 전체 화면"></a><a data-open="page" data-page="fave" data-wide data-site data-href="assets/agency/fave-1.webp" data-title="페이브커피 랜딩 페이지 전체 화면"></a><a data-open="page" data-page="jjpc" data-wide data-site data-href="assets/agency/jjpc-1.webp" data-title="정직유부 가맹 모집 페이지 PC 화면"></a><a data-open="page" data-page="jjm" data-narrow data-href="assets/agency/jjm-1.webp,assets/agency/jjm-2.webp" data-title="정직유부 가맹 모집 페이지 모바일 화면"></a><a data-open="banners"></a><a data-open="coupons"></a><a data-open="page" data-page="vk" data-wide data-href="assets/work/proposal-vk-v3-1.webp,assets/work/proposal-vk-v2-2.webp,assets/work/proposal-vk-v2-3.webp,assets/work/proposal-vk-v3-4.webp" data-title="VISITKOREA 앱 메인 화면 리뉴얼 제안"></a><a data-open="page" data-page="gs" data-wide data-href="assets/work/proposal-gs-v2-1.webp,assets/work/proposal-gs-v2-2.webp,assets/work/proposal-gs-v2-3.webp,assets/work/proposal-gs-v2-4.webp,assets/work/proposal-gs-v2-5.webp" data-title="대한민국 구석구석 앱 메인 화면 리뉴얼 제안"></a></div>
+      </div>
+    </section>
 
-				gsap.from("#section02 .bot .bar1", {
-					opacity: 0,
-					delay: 0.2,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top 40%",
-						toggleClass: {targets: ".bar1", className: "pts"}
-				}, y:100 , duration: 1});
+    <!-- ===== RF (rooftop) ===== -->
+    <section class="save" id="save" data-floor="RF">
+      <div class="save-stage" aria-hidden="true">
+        <img class="tw" src="assets/img/twinkle.svg" width="15" height="15" alt="" style="left:145px;top:45px;--t:0.0s" /><img class="tw" src="assets/img/twinkle.svg" width="15" height="15" alt="" style="left:305px;top:185px;--t:0.4s" /><img class="tw" src="assets/img/twinkle.svg" width="15" height="15" alt="" style="left:1305px;top:305px;--t:0.8s" /><img class="tw" src="assets/img/twinkle.svg" width="15" height="15" alt="" style="left:1120px;top:25px;--t:1.2s" /><img class="tw" src="assets/img/twinkle.svg" width="15" height="15" alt="" style="left:65px;top:265px;--t:1.6s" />
+        <img class="moon" src="assets/img/moon.svg" width="120" height="120" alt="" /><img class="dcloud d1" src="assets/img/cloud-dusk.svg" width="120" height="40" alt="" /><img class="dcloud d2" src="assets/img/cloud-dusk.svg" width="120" height="40" alt="" />
+      </div>
+      <div class="wrap">
+        <div class="save-inner">
+          <p class="continue reveal">CONTINUE? <b id="countdown">9</b></p>
+          <h2 class="save-title reveal">다음 스테이지를 <em>함께</em><br />할 동료를 찾습니다!</h2>
+          <div class="px-box contact reveal">
+            <div class="contact-head" aria-hidden="true"><span>PLAYER 2 · JOIN</span><i></i><i></i><i></i></div>
+            <div class="contact-body">
+              <div class="mail">
+                <span id="email">kimadam0221@naver.com</span>
+                <button class="px-btn btn-sm" id="copyBtn">COPY</button>
+              </div>
+              <!-- TODO: href="#" 자리에 링크 주소를 넣어 주세요 -->
+              <div class="links">
+                <a href="#" class="link-btn">RESUME<i class="tri"></i></a>
+                <a href="#" class="link-btn">COVER LETTER<i class="tri"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- office rooftop at dusk: pixel-art floor/railing/skyline + the character standing on it -->
+      <div class="roof-ext" aria-hidden="true"></div>
+      <div class="save-stage bottom" aria-hidden="true">
+        <div class="roof">
+          <i class="roof-blink"></i>
+          <div class="roof-girl">
+            <img class="prop breathe" src="assets/img/minji.png" width="168" height="228" alt="" />
+            <span class="bubble">THANK YOU!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-				gsap.from("#section02 .bot .bar2", {
-					opacity: 0,
-					delay: 0.4,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top 40%",
-						toggleClass: {targets: ".bar2", className: "illu"}
-				}, y:100 , duration: 1});
+  <footer class="footer"><div class="foot-in">
+    <p>COPYRIGHT © 2027 KIM MIN JI. <br class="foot-br" />ALL RIGHTS RESERVED.</p>
+  </div></footer>
 
-				gsap.from("#section02 .bot .bar3", {
-					opacity: 0,
-					delay: 0.6,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top 40%",
-						toggleClass: {targets: ".bar3", className: "fig"}
-				}, y:100 , duration: 1});
+  <dialog class="cn" id="cardnews" aria-labelledby="cnLabel">
+    <div class="cn-head"><span id="cnLabel">지역문화포털 · 카드뉴스</span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="cn-tabs" aria-label="카드뉴스 시리즈"></div>
+    <div class="cn-view">
+      <div class="cn-frame"><img src="" alt="" width="900" height="900" draggable="false" /></div>
+      <button type="button" class="cn-nav cn-prev" aria-label="이전 카드"><i class="tri"></i></button>
+      <button type="button" class="cn-nav cn-next" aria-label="다음 카드"><i class="tri"></i></button>
+    </div>
+    <div class="cn-foot">
+      <p class="cn-title"></p>
+      <div class="cn-meta"><span class="cn-count"></span><span class="cn-dots" aria-hidden="true"></span></div>
+    </div>
+  </dialog>
 
-				gsap.from("#section02 .bot .bar4", {
-					opacity: 0,
-					delay: 0.8,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top 40%",
-						toggleClass: {targets: ".bar4", className: "hc"}
-				}, y:100 , duration: 1});
+  <dialog class="cn cn-page" id="fullpage" aria-labelledby="pageLabel">
+    <div class="cn-head"><span id="pageLabel"></span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="cn-scroll" tabindex="-1"><img alt="" /></div>
+    <button type="button" class="cn-nav cn-prev side-nav" aria-label="이전 페이지" hidden><i class="tri"></i></button>
+    <button type="button" class="cn-nav cn-next side-nav" aria-label="다음 페이지" hidden><i class="tri"></i></button>
+  </dialog>
 
-				gsap.from("#section02 .bot .bar5", {
-					opacity: 0,
-					delay: 1,
-					scrollTrigger: {
-						trigger: "#section02",
-						toggleActions: "play none none none",
-						start: "top 40%",
-						toggleClass: {targets: ".bar5", className: "what"}
-				}, y:100 , duration: 1});
+  <dialog class="cn cn-mobile" id="coupons" aria-labelledby="cpLabel">
+    <div class="cn-head"><span id="cpLabel">VISITKOREA · 모바일 쿠폰 페이지</span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="cn-tabs" aria-label="쿠폰 페이지 목록"></div>
+    <div class="cn-view">
+      <div class="cn-scroll" tabindex="-1"><img alt="" width="720" /></div>
+      <button type="button" class="cn-nav cn-prev" aria-label="이전 쿠폰 페이지"><i class="tri"></i></button>
+      <button type="button" class="cn-nav cn-next" aria-label="다음 쿠폰 페이지"><i class="tri"></i></button>
+    </div>
+    <div class="cn-foot">
+      <p class="cn-title"></p>
+      <div class="cn-meta"><span class="cn-count"></span><span class="cn-dots" aria-hidden="true"></span></div>
+    </div>
+  </dialog>
 
-				// #section03
-				gsap.from("#section03 h2.sec_tt", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section03",
-						toggleActions: "play none none none",
-						start: "top center",
-				}, y: -200, duration: 1});
+  <dialog class="cn cn-banner" id="banners" aria-labelledby="bnLabel">
+    <div class="cn-head"><span id="bnLabel">VISITKOREA · 프로모션 배너</span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="cn-view">
+      <div class="cn-frame"><img src="assets/banners/01.webp" alt="" width="720" height="900" loading="lazy" draggable="false" /></div>
+      <button type="button" class="cn-nav cn-prev" aria-label="이전 배너"><i class="tri"></i></button>
+      <button type="button" class="cn-nav cn-next" aria-label="다음 배너"><i class="tri"></i></button>
+    </div>
+    <div class="cn-foot">
+      <p class="cn-title"></p>
+      <div class="cn-meta"><span class="cn-count"></span><span class="cn-dots" aria-hidden="true"></span></div>
+    </div>
+  </dialog>
 
-				gsap.from("#section03 .work_list", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section03",
-						toggleActions: "play none none none",
-						start: "top center",
-				}, y: 200, duration: 1});
-				
-				// #section04
-				gsap.from(".contact .top", {
-					opacity: 0,
-					scrollTrigger: {
-						trigger: "#section04",
-						toggleActions: "play none none none",
-						start: "top 80%",
-				}, duration: 1});
-				
-				gsap.from(".contact .top h2", {
-					opacity: 0,
-					delay: 0.2,
-					scrollTrigger: {
-						trigger: "#section04",
-						toggleActions: "play none none none",
-						start: "top 80%",
-				}, y: -100, duration: 1.2});
+  <dialog class="cn cn-case" id="case" aria-labelledby="caseLabel">
+    <div class="cn-head"><span>ITEM INFO</span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="case-body">
+      <div class="case-vars" role="tablist" aria-label="작업 선택" hidden></div>
+      <figure class="case-shot"><img alt="" width="960" height="600" decoding="async" /></figure>
+      <p class="case-meta"></p>
+      <h3 class="case-title" id="caseLabel"></h3>
+      <p class="case-note" hidden></p>
+      <dl class="case-list">
+        <div><dt>QUEST</dt><dd class="case-quest"></dd></div>
+        <div><dt>ROLE</dt><dd class="case-role"></dd></div>
+        <div class="case-scale-row" hidden><dt>SCALE</dt><dd class="case-scale"></dd></div>
+        <div class="case-result-row" hidden><dt>RESULT</dt><dd class="case-result"></dd></div>
+        <div><dt>STRATEGY</dt><dd class="case-point"></dd></div>
+        <div><dt>TOOLS</dt><dd class="case-tools"></dd></div>
+      </dl>
+      <div class="case-acts">
+        <a class="px-btn case-go" href="#"><span></span><i class="tri"></i></a>
+        <a class="case-sub" href="#" hidden></a>
+        <a class="case-ext" href="#" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+  </dialog>
 
-				gsap.from(".contact .bot", {
-					opacity: 0,
-					delay: 0.2,
-					scrollTrigger: {
-						trigger: "#section04",
-						toggleActions: "play none none none",
-						start: "top 80%",
-				}, y: 100, duration: 1.2});
-			});
-		</script>
-	</head>
-
-	<body>
-		<div id="skip">
-			<a href="">Hi 바로가기</a>
-			<a href="">It's me 바로가기</a>
-			<a href="">Skills 바로가기</a>
-			<a href="">Works 바로가기</a>
-			<a href="">Contact 바로가기</a>
-		</div>
-
-
-		<header id="header">
-			<div class="inner">
-				<h1 class="logo"><a href="#Hi"><img src="./images/common/logo.png" alt="로고"></a></h1>
-
-				<nav class="gnb_area">
-					<ul>
-						<li class="on"><a href="#Hi">Hi</a></li>
-						<li><a href="#It's_me">It's me</a></li>
-						<li><a href="#Skills">Skills</a></li>
-						<li><a href="#Works">Works</a></li>
-						<li><a href="#Contact">Contact</a></li>
-					</ul>
-				</nav>
-
-				<div class="ham_btn">
-					<button type="button">
-						<span class="line1"></span>
-						<span class="line2"></span>
-					</button>
-				</div>
-			</div>
-		</header><!-- #header -->
-
-
-		<main id="contents">
-			<section id="visual">
-				<div id="Hi" class="nav_tag">
-					<span class="hide">Hi</span>
-				</div>
-
-				<video loop autoplay muted playsinline preload="metadata">
-					<source src="./videos/visual.mp4" type="video/mp4"></source>
-				</video><!-- video -->
-
-				<div class="slogan">
-					<div class="inner">
-						<div class="top">
-							<h2>PORTFOLIO</h2>
-						</div>
-						<div class="bot">
-							<h3>web designer <em>Kim min ji</em></h3>
-							<div class="hash">
-								<span>#1998.02.21</span>
-								<span>#INFJ</span>
-								<span>#MZ</span>
-								<span>#PARTNERSHIP</span>
-								<span>#CREATIVE</span>
-								<span>#RESPONSIBILITY</span>
-								<span>#TRENDY</span>
-								<span>#AGENCY</span>
-								<span>#INHOUSE</span>
-							</div>
-						</div>
-					</div>
-				</div><!-- slogan -->
-
-				<div class="scroll">
-					<span class="txt">scroll down</span>
-					<span class="ico"><img src="./images/ico/wheel.png" alt="마우스 휠"></span>
-				</div><!-- scroll -->
-			</section><!-- #visual -->
-
-			<section id="section01">
-				<div id="It's_me" class="nav_tag">
-					<span class="hide">It's me</span>
-				</div>
-
-				<div class="inner">
-					<div class="img_box"><img src="./images/contents/me.jpg" alt="IT'S ME 이미지"></div>
-					<div class="txt_box">
-						<h2 class="sec_tt">IT'S ME</h2>
-						<p>
-							더 넓고 트렌디한 시각을 가진 디자이너가 되기 위한 새로운 시작을 준비하고 있습니다. <br>
-							새 도화지에 획을 그으면 멋진 작품이 되어가듯 <br>
-							한걸음씩 차곡차곡 쌓아올려, 저만의 색깔을 지닌 디자이너가 되겠습니다.							
-						</p>
-						<div class="info">
-							<div class="box">
-								<h3>Education</h3>
-								<ul>
-									<li>20.03 ~ 21.03 SBS아카데미컴퓨터아트학원(홍대점)</li>
-								</ul>
-							</div>
-							<div class="box">
-								<h3>Certification</h3>
-								<ul>
-									<li>18.03 컴퓨터활용능력 2급</li>
-									<li>18.08 MOS Master</li>
-									<li>20.12 웹디자인 기능사</li>
-									<li>20.12 컴퓨터 그래픽 운용기능사</li>
-								</ul>
-							</div>
-							<div class="box">
-								<h3>Career</h3>
-								<ul>
-									<li>21.04 ~ 23.08 웹에이전시 근무</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section><!-- #section01 -->
-
-			<section id="section02">
-				<div id="Skills" class="nav_tag">
-					<span class="hide">Skills</span>
-				</div>
-
-				<div class="top">
-					<div class="inner">
-						<div class="tit_box">
-							<h2 class="sec_tt">SKILLS</h2>
-							<p>
-								협력하며 완성도 있는 결과를 만들어내고 <br>
-								창의적인 사고로 시선을 끄는 <br>
-								책임감 있는 디자이너
-							</p>
-						</div>
-						<div class="circ_box">
-							<div class="circ">
-								<div class="wrap">
-									<p>Partnership</p>
-								</div>
-							</div>
-							<div class="circ">
-								<div class="wrap">
-									<p>Creative</p>
-								</div>
-							</div>
-							<div class="circ">
-								<div class="wrap">
-									<p>Responsibility</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div><!-- top -->
-
-				<div class="bot">
-					<div class="inner">
-						<div class="progress_wrap">
-							<div class="progress_bar bar1">
-								<div class="box">
-									<h3>Photoshop</h3>
-									<progress id="pts" min="0" max="100" value="90"></progress>
-								</div>
-							</div>
-							<div class="progress_bar bar2">
-								<div class="box">
-									<h3>Illustrator</h3>
-									<progress id="illu" min="0" max="100" value="80"></progress>
-								</div>
-							</div>
-							<div class="progress_bar bar3">
-								<div class="box">
-									<h3>Figma</h3>
-									<progress id="fig" min="0" max="100" value="80"></progress>
-								</div>
-							</div>
-							<div class="progress_bar bar4">
-								<div class="box">
-									<h3>HTML & CSS</h3>
-									<progress id="hc" min="0" max="100" value="70"></progress>
-								</div>
-							</div>
-							<div class="progress_bar bar4">
-								<div class="box">
-									<h3>What's the NEXT?</h3>
-									<progress id="what" min="0" max="100" value="90"></progress>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section><!-- #section02 -->
-
-			<section id="section03">
-				<div id="Works" class="nav_tag">
-					<span class="hide">Works</span>
-				</div>
-
-				<div class="inner">
-					<h2 class="sec_tt">WORKS</h2>
-
-					<div class="work_list">
-						<div class="work"><a href="./images/contents/sub01.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work01.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>채정_정직유부</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub02.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work02.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>페이브커피</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub03.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work03.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>한국직무능력평가소_Select AI</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub04.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work04.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>비트포비아</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub05.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work05.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>태백산생태마을협동조합 </h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub06.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work06.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>가나안근로복지관</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub07.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work07.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>쇼핑몰_JamJam</h3>
-							</div>
-						</a></div><!-- work -->
-						<div class="work"><a href="./images/contents/sub08.jpg">
-							<div class="img_box">
-								<span class="deco1"></span>
-								<span class="deco2"></span>
-								<div class="wrap"><img src="./images/contents/work08.jpg" alt="작업물 이미지"></div>
-							</div>
-							<div class="txt_box">
-								<h3>쇼핑몰_pinktage</h3>
-							</div>
-						</a></div><!-- work -->
-					</div><!-- work_list -->
-				</div>
-			</section><!-- #section03 -->
-
-			<section id="section04">
-				<div id="Contact" class="nav_tag">
-					<span class="hide">Contact</span>
-				</div>
-
-				<div class="inner">
-					<div class="contact">
-						<div class="top">
-							<h2 class="sec_tt">CONTACT</h2>
-						</div>
-						<div class="bot">
-							<ul>
-								<li><a href="mailto:kimadam0221@naver.com" target="_blank">
-									<div class="wrap">
-										<span class="ico"><img src="./images/ico/mail.png" alt="메일 아이콘"></span>
-										<span class="txt">kimadam0221@naver.com</span>
-									</div>
-								</a></li>
-								<li><a href="" target="_blank">
-									<div class="wrap">
-										<span class="ico"><img src="./images/ico/kakao.png" alt="메시지 아이콘"></span>
-										<span class="txt">kimadam0221 (kakao ID)</span>
-									</div>
-								</a></li>
-								<li><a href="https://Kimsmileji.github.com" target="_blank">
-									<div class="wrap">
-										<span class="ico"><img src="./images/ico/link.png" alt="웹 아이콘"></span>
-										<span class="txt">https://Kimsmileji.github.com</span>
-									</div>
-								</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</section><!-- #section02 -->
-		</main><!-- #contents -->
-
-
-		<footer id="footer">
-			<div class="inner">
-				<p class="copy">해당 사이트는 퍼블리셔와 협업했음을 알려드립니다.</p>
-			</div>
-		</footer><!-- #footer -->
-	</body>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
 </html>
