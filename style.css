@@ -1663,3 +1663,8 @@ button.px-btn, a.px-btn, .tabs button {
 @media (max-width: 340px) { .case-vars button, .case-vars button.on { font-size: 12px !important; letter-spacing: 0; } }
 .menu-btn { display: none; }                                   /* desktop: hidden, exactly as before */
 @media (max-width: 1180px) { .menu-btn { display: flex; flex-direction: column; } }
+
+/* PC lobby: +20px of sky between the header and the MINJI title (screen px, so it holds at every zoom) */
+@media (min-width: 761px) {
+  .start-inner { top: calc(40px + 20px / var(--z)); }
+}
